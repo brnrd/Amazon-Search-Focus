@@ -1,0 +1,56 @@
+{
+	"manifest_version": 3,
+	"name": "Amazon Search Focus",
+	"version": "0.1.0",
+	"description": "Focuses the Amazon search box when you land on the homepage.",
+	"host_permissions": [
+		"*://www.amazon.com/*",
+		"*://www.amazon.co.uk/*",
+		"*://www.amazon.de/*",
+		"*://www.amazon.fr/*",
+		"*://www.amazon.it/*",
+		"*://www.amazon.es/*",
+		"*://www.amazon.nl/*",
+		"*://www.amazon.se/*",
+		"*://www.amazon.pl/*",
+		"*://www.amazon.com.be/*",
+		"*://www.amazon.com.tr/*",
+		"*://www.amazon.ca/*",
+		"*://www.amazon.com.mx/*",
+		"*://www.amazon.com.br/*",
+		"*://www.amazon.com.au/*",
+		"*://www.amazon.co.jp/*",
+		"*://www.amazon.in/*"
+	],
+	"content_scripts": [
+		{
+			"matches": [
+				"*://www.amazon.com/*",
+				"*://www.amazon.co.uk/*",
+				"*://www.amazon.de/*",
+				"*://www.amazon.fr/*",
+				"*://www.amazon.it/*",
+				"*://www.amazon.es/*",
+				"*://www.amazon.nl/*",
+				"*://www.amazon.se/*",
+				"*://www.amazon.pl/*",
+				"*://www.amazon.com.be/*",
+				"*://www.amazon.com.tr/*",
+				"*://www.amazon.ca/*",
+				"*://www.amazon.com.mx/*",
+				"*://www.amazon.com.br/*",
+				"*://www.amazon.com.au/*",
+				"*://www.amazon.co.jp/*",
+				"*://www.amazon.in/*"
+			],
+			"js": ["content-script.js"],
+			"run_at": "document_idle"
+		}
+	],
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "amazon-search-focus@example.com",
+			"strict_min_version": "109.0"
+		}
+	}
+}
