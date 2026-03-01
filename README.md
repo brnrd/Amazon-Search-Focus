@@ -1,83 +1,91 @@
+<p align="center">
+  <img src="icon.png" alt="Amazon Search Focus icon" width="128" height="128">
+</p>
+
 # Amazon Search Focus (Firefox extension)
 
-A tiny Firefox extension that automatically focuses the search input when you land on an Amazon homepage.
+A lightweight Firefox extension that automatically focuses the Amazon search field when you land on a supported Amazon homepage.
 
-No UI, no settings, no tracking. It simply puts the cursor in the search box so you can start typing immediately.
-
----
+This is intended as a fast, privacy-friendly workflow: no UI, no settings, no backend, and no data sent anywhere.
 
 ## Features
 
-- Automatically focuses the Amazon search field on the homepage
-- Works across all Amazon domains (amazon.fr, amazon.co.uk, amazon.de, etc.)
-- Does not interfere once you start interacting with the page
-- Very small and lightweight
+- Automatically focuses the search field on supported Amazon homepage URLs
+- Does not auto-focus on product pages or other non-homepage routes
+- Press `Escape` while the search field is focused to blur it
+- Avoids stealing focus if you are already interacting with another input
+- Retries briefly after page load because Amazon often renders the header late
 
----
+## What it does
 
-## Behaviour
+When you open a supported Amazon homepage, the extension:
 
-The extension only attempts to focus the search input when:
+1. Waits for the page header and search input to appear
+2. Focuses the search field if nothing else is already focused
+3. Lets you dismiss focus by pressing `Escape`
 
-- you are on the Amazon homepage (/)
-- the search input is present in the page
-
-It retries briefly after page load, because Amazon often injects the header late.
-
-It will not steal focus if another input already has focus.
-
----
+This means you can start typing immediately without clicking into the search box first.
 
 ## Installation (temporary, for development)
 
 1. Open Firefox
 2. Go to:
 
+```
 about:debugging#/runtime/this-firefox
+```
 
-3. Click Load Temporary Add-on…
-4. Select the manifest.json file in this project
+3. Click **Load Temporary Add-on...**
+4. Select the `manifest.json` file in this project
 
-Open an Amazon homepage (for example https://www.amazon.co.uk/) and the search field will be focused automatically.
+Open a supported Amazon homepage and the search field will be focused automatically.
 
----
+## How it works (high level)
 
-## Supported websites
+The content script:
 
-- https://www.amazon.com/
-- https://www.amazon.co.uk/
-- https://www.amazon.de/
-- https://www.amazon.fr/
-- https://www.amazon.it/
-- https://www.amazon.es/
-- https://www.amazon.nl/
-- https://www.amazon.se/
-- https://www.amazon.pl/
-- https://www.amazon.com.be/
-- https://www.amazon.com.tr/
-- https://www.amazon.ca/
-- https://www.amazon.com.mx/
-- https://www.amazon.com.br/
-- https://www.amazon.com.au/
-- https://www.amazon.co.jp/
-- https://www.amazon.in/
+1. Runs on the supported Amazon domains listed in the manifest
+2. Checks whether the current page is a root storefront URL such as `/` or `/ref=...`
+3. Looks for Amazon's search input in the page header
+4. Focuses it only if another meaningful element is not already focused
+5. Listens for `Escape` so the focused search field can be blurred quickly
 
----
+All processing happens locally in the browser.
+
+## Limitations
+
+- It only runs on the supported `www.amazon.*` domains listed in the manifest
+- Amazon frequently changes its DOM and header structure
+- Some locale or layout changes may require selector updates in the content script
+
+When Amazon changes its layout, selectors or homepage heuristics may need updating.
 
 ## Supported browser
 
-- Firefox (Manifest V3)
+- Firefox
 
----
+## Building
+```
+web-ext lint --source-dir .
+web-ext build --source-dir . --overwrite-dest
+```
+
+The build output is generated at `web-ext-artifacts/amazon_search_focus-1.0.0.zip`.
 
 ## Folder structure
 
-amazon-search-focus/
+```
+Amazon-Search-Focus/
 ├─ manifest.json
-└─ content-script.js
-
----
+├─ content-script.js
+├─ icon.png
+├─ icon-48.png
+├─ icon-96.png
+├─ icon-128.png
+├─ LICENSE
+└─ README.md
+```
 
 ## License
 
-No licence.
+This project is released under the Unlicense. See `LICENSE`.
