@@ -44,7 +44,23 @@ Open an Amazon homepage (for example https://www.amazon.co.uk/) and the search f
 
 ## Supported websites
 
-*://*.amazon.*/*
+- https://www.amazon.com/
+- https://www.amazon.co.uk/
+- https://www.amazon.de/
+- https://www.amazon.fr/
+- https://www.amazon.it/
+- https://www.amazon.es/
+- https://www.amazon.nl/
+- https://www.amazon.se/
+- https://www.amazon.pl/
+- https://www.amazon.com.be/
+- https://www.amazon.com.tr/
+- https://www.amazon.ca/
+- https://www.amazon.com.mx/
+- https://www.amazon.com.br/
+- https://www.amazon.com.au/
+- https://www.amazon.co.jp/
+- https://www.amazon.in/
 
 ---
 

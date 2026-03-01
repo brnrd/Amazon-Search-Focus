@@ -1,8 +1,10 @@
 ;(() => {
 	function isHomepage() {
-		// Amazon homepages are usually "/" with optional query params.
-		// Some locales use "/?ref_=..." etc.
-		return window.location.pathname === '/'
+		// Only treat root-style storefront URLs as homepages.
+		// This excludes product/detail pages like /dp/... and /gp/product/...
+		const path = window.location.pathname.replace(/\/+$/, '') || '/'
+
+		return path === '/' || /^\/ref=[^/]+$/.test(path)
 	}
 
 	function findSearchInput() {
@@ -11,6 +13,15 @@
 			document.querySelector('input[name="field-keywords"]') ||
 			document.querySelector('input[type="search"]')
 		)
+	}
+
+	function blurSearchOnEscape(event) {
+		if (event.key !== 'Escape') return
+
+		const input = findSearchInput()
+		if (!input || document.activeElement !== input) return
+
+		input.blur()
 	}
 
 	function tryFocus() {
@@ -29,6 +40,8 @@
 	}
 
 	async function run() {
+		document.addEventListener('keydown', blurSearchOnEscape)
+
 		// Try immediately and then a few times (header can be injected late)
 		tryFocus()
 		for (let i = 0; i < 10; i++) {
