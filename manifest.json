@@ -1,12 +1,25 @@
 {
 	"manifest_version": 3,
 	"name": "Amazon Search Focus",
-	"version": "1.0.0",
+	"version": "1.0.2",
 	"description": "Focuses the Amazon search box when you land on the homepage.",
+	"permissions": ["storage"],
 	"icons": {
 		"48": "icon-48.png",
 		"96": "icon-96.png",
 		"128": "icon-128.png"
+	},
+	"action": {
+		"default_title": "Amazon Search Focus",
+		"default_popup": "popup.html",
+		"default_icon": {
+			"48": "icon-48.png",
+			"96": "icon-96.png",
+			"128": "icon-128.png"
+		}
+	},
+	"background": {
+		"scripts": ["background.js"]
 	},
 	"host_permissions": [
 		"https://www.amazon.com/*",

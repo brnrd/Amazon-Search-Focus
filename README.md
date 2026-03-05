@@ -6,11 +6,12 @@
 
 A lightweight Firefox extension that automatically focuses the Amazon search field when you land on a supported Amazon homepage.
 
-This is intended as a fast, privacy-friendly workflow: no UI, no settings, no backend, and no data sent anywhere.
+This is intended as a fast, privacy-friendly workflow: minimal UI, no backend, and no data sent anywhere.
 
 ## Features
 
 - Automatically focuses the search field on supported Amazon homepage URLs
+- Popup toggle to turn auto-focus `ON`/`OFF` without disabling the extension
 - Does not auto-focus on product pages or other non-homepage routes
 - Press `Escape` while the search field is focused to blur it
 - Avoids stealing focus if you are already interacting with another input
@@ -25,6 +26,13 @@ When you open a supported Amazon homepage, the extension:
 3. Lets you dismiss focus by pressing `Escape`
 
 This means you can start typing immediately without clicking into the search box first.
+
+## Toggle on/off from the extension popup
+
+- Click the extension toolbar button to open the popup
+- Use the toggle switch to set the feature to `ON` or `OFF`
+- The state is saved and applied across tabs/sessions
+- The button badge shows current state (`ON` or `OFF`)
 
 ## Installation (temporary, for development)
 
@@ -70,14 +78,18 @@ web-ext lint --source-dir .
 web-ext build --source-dir . --overwrite-dest
 ```
 
-The build output is generated at `web-ext-artifacts/amazon_search_focus-1.0.0.zip`.
+The build output is generated at `web-ext-artifacts/amazon_search_focus-1.0.3.zip`.
 
 ## Folder structure
 
 ```
 Amazon-Search-Focus/
 ├─ manifest.json
+├─ background.js
 ├─ content-script.js
+├─ popup.html
+├─ popup.css
+├─ popup.js
 ├─ icon.png
 ├─ icon-48.png
 ├─ icon-96.png
